@@ -12,7 +12,7 @@ namespace D0lphin_Mod_Checker
         private GameObject titleText;
 
         // Example mod toggle state
-        public static bool flyEnabled = false;
+        
 
         public void ToggleMenu ()
         {
@@ -33,6 +33,21 @@ namespace D0lphin_Mod_Checker
                 }
             }
         }
+        private GameObject menuInstance;
+        private bool isMenuOpen = false;
+
+        void Update()
+        {
+            // 1 Check if the 'A' button on the right controller was pressed this frame
+            // (Ensure you are using your project's input mapping or UnityEngine.XR)
+            bool aButtonPressed = ControllerInputProller.instance.rightControllerPrimaryButton; //or your custom input check
+
+            //2. Optional: Check if player is looking toward ther left wrist
+            Transform lefHand = GorillaTagger.Instance.leftHandTransform;
+            if (leftHand != null && Camera.main != null)
+            {
+                Vector3 headToHand
+            }
 
         public void CreateWindow()
         {
